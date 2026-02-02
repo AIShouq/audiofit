@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AudioFit</title>
+  <meta name="description" content="AudioFit مدرب رياضي افتراضي صوتي لذوي الإعاقة البصرية." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+  <header class="header" role="banner">
+    <div class="brand">
+      <img class="logo" src="AudioFitLogo.jpg" alt="شعار AudioFit" />
+      <div class="brand-text">
+        <h1 class="title">AudioFit</h1>
+        <p class="subtitle">مدرب افتراضي يعتمد على التوجيه الصوتي</p>
+      </div>
+    </div>
+
+    <div class="status" aria-label="حالة النظام">
+      <span class="pill" id="workoutStatus" aria-live="polite">التمرين: غير نشط</span>
+      <span class="pill" id="cameraStatus" aria-live="polite">الكاميرا: متوقفة</span>
+      <span class="pill" id="speechStatus" aria-live="polite">الصوت: جاهز</span>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+
+    <section class="card" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">كيف يساعدك AudioFit؟</h2>
+      <ul class="list">
+        <li>شرح تمرين Bicep Curl خطوة بخطوة بصوت واضح.</li>
+        <li>تنبيهات تصحيحية قصيرة بعد انتهاء الشرح بدون مقاطعة.</li>
+        <li>دعم كامل لقارئات الشاشة ولوحة المفاتيح.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="controlTitle">
+      <h2 id="controlTitle">لوحة التحكم</h2>
+
+      <div class="control-panel" role="group" aria-label="أزرار التحكم">
+        <button id="workoutToggleBtn" class="btn btn-main" type="button">
+          ابدأ التمرين
+        </button>
+
+        <button id="repeatBtn" class="btn btn-main" type="button" disabled>
+          إعادة التعليمات
+        </button>
+
+        <button id="cameraToggleBtn" class="btn btn-main" type="button">
+          تشغيل الكاميرا
+        </button>
+
+        <button id="panicBtn" class="btn btn-danger" type="button">
+          إيقاف الصوت فورًا
+        </button>
+      </div>
+
+      <p class="hint" id="keysHint">
+        اختصارات: S بدء/إيقاف التمرين، R إعادة التعليمات، C تشغيل/إيقاف الكاميرا، Esc إيقاف الصوت فورًا.
+      </p>
+    </section>
+
+    <!-- التوجيه الصوتي (صندوق واحد فقط) -->
+    <section class="card" aria-labelledby="coachTitle">
+      <h2 id="coachTitle">التوجيه الصوتي</h2>
+
+      <div class="panel single">
+        <h3 class="panel-title">التوجيهات</h3>
+        <div id="alertText" class="panel-body alert" tabindex="0">
+          اضغط على "ابدأ التمرين" لسماع الشرح الصوتي.
+        </div>
+      </div>
+
+      <!-- مناطق aria-live -->
+      <div class="sr-only" aria-live="polite" id="srPolite"></div>
+      <div class="sr-only" aria-live="assertive" id="srAssertive"></div>
+    </section>
+
+    <section class="card" aria-labelledby="cameraTitle">
+      <h2 id="cameraTitle">الكاميرا</h2>
+      <div class="media-wrap">
+        <video id="camVideo" class="media" autoplay playsinline muted></video>
+      </div>
+      <p class="hint">الكاميرا تُستخدم للتحقق من التشغيل والاستعداد لمراقبة الوضعية لاحقًا.</p>
+    </section>
+
+    <section class="card" aria-labelledby="videoTitle">
+      <h2 id="videoTitle">فيديو مرجعي للتكنيك</h2>
+      <div class="media-wrap">
+        <video id="refVideo" class="media" controls preload="metadata">
+          <source src="BicepCurl.mp4" type="video/mp4" />
+          متصفحك لا يدعم عرض الفيديو.
+        </video>
+      </div>
+      <p class="hint">
+        يُستخدم الفيديو كمرجع لبناء شرح صوتي مفصل ومتوافق مع التكنيك الصحيح.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
